@@ -1,0 +1,2 @@
+# ligne invalide : la memoire n est pas un nombre
+X abc 3
