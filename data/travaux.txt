@@ -1,0 +1,6 @@
+# nom memoire_Mio duree_s
+P1 400 20
+P2 350 15
+P3 300 10
+P4 200 30
+P5 500 5
