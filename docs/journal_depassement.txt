@@ -1,0 +1,41 @@
+Budget memoire : 1000 Mio, 5 travaux
+Politique : FCFS strict
+[  0.00 s] LANCEMENT P1 (pid 7074, 400 Mio reserves)
+[  0.00 s] LANCEMENT P2 (pid 7075, 350 Mio reserves)
+[  0.00 s] BLOCAGE P3 : besoin 300 Mio, libre 250 Mio
+           actifs : P1 P2 | en attente : P3 P4 P5 | libre : 250 Mio
+[  0.40 s] SUSPENSION : P1 utilise 500 Mio pour 400 reserves, plus de nouvelle admission
+[  1.00 s] MESURE P1=500 P2=315 | mesure : 815 Mio, reserve : 750 Mio
+[  6.07 s] MESURE P1=500 P2=315 | mesure : 815 Mio, reserve : 750 Mio
+[ 11.03 s] MESURE P1=500 P2=315 | mesure : 815 Mio, reserve : 750 Mio
+[ 15.07 s] FIN P2 (code 0), 350 Mio rendus
+[ 15.17 s] ADMISSIONS SUSPENDUES : P3 attend
+           actifs : P1 | en attente : P3 P4 P5 | libre : 600 Mio
+[ 16.07 s] MESURE P1=500 | mesure : 500 Mio, reserve : 400 Mio
+[ 20.09 s] FIN P1 (code 0), 400 Mio rendus
+[ 20.09 s] REPRISE des admissions
+[ 20.19 s] LANCEMENT P3 (pid 7076, 300 Mio reserves)
+[ 20.19 s] LANCEMENT P4 (pid 7077, 200 Mio reserves)
+[ 20.20 s] LANCEMENT P5 (pid 7078, 500 Mio reserves)
+           actifs : P3 P4 P5 | en attente : aucun | libre : 0 Mio
+[ 21.00 s] MESURE P3=270 P4=180 P5=450 | mesure : 900 Mio, reserve : 1000 Mio
+[ 25.31 s] FIN P5 (code 0), 500 Mio rendus
+           actifs : P3 P4 | en attente : aucun | libre : 500 Mio
+[ 26.02 s] MESURE P3=270 P4=180 | mesure : 450 Mio, reserve : 500 Mio
+[ 30.23 s] FIN P3 (code 0), 300 Mio rendus
+           actifs : P4 | en attente : aucun | libre : 800 Mio
+[ 31.03 s] MESURE P4=180 | mesure : 180 Mio, reserve : 200 Mio
+[ 36.05 s] MESURE P4=180 | mesure : 180 Mio, reserve : 200 Mio
+[ 41.05 s] MESURE P4=180 | mesure : 180 Mio, reserve : 200 Mio
+[ 46.01 s] MESURE P4=180 | mesure : 180 Mio, reserve : 200 Mio
+[ 50.22 s] FIN P4 (code 0), 200 Mio rendus
+           actifs : aucun | en attente : aucun | libre : 1000 Mio
+
+Bilan FCFS strict
+P1 : debut 0.0 s, fin 20.1 s, attente 0.0 s, reserve 400 Mio, pic mesure 500 Mio
+P2 : debut 0.0 s, fin 15.1 s, attente 0.0 s, reserve 350 Mio, pic mesure 315 Mio
+P3 : debut 20.2 s, fin 30.2 s, attente 20.2 s, reserve 300 Mio, pic mesure 270 Mio
+P4 : debut 20.2 s, fin 50.2 s, attente 20.2 s, reserve 200 Mio, pic mesure 180 Mio
+P5 : debut 20.2 s, fin 25.3 s, attente 20.2 s, reserve 500 Mio, pic mesure 450 Mio
+Attente moyenne : 12.1 s
+Duree totale : 50.2 s

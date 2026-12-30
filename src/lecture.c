@@ -27,8 +27,14 @@ int lire_travaux(const char *chemin, Travail travaux[], int max)
         }
 
         Travail *t = &travaux[n];
-        if (sscanf(ligne, "%15s %d %d", t->nom, &t->memoire, &t->duree) != 3
-            || t->memoire <= 0 || t->duree <= 0) {
+        int lus = sscanf(ligne, "%15s %d %d %d",
+                         t->nom, &t->memoire, &t->duree, &t->reel);
+
+        /* sans 4e colonne, le travail consomme 90 % de son estimation */
+        if (lus == 3)
+            t->reel = t->memoire * 9 / 10;
+
+        if (lus < 3 || t->memoire <= 0 || t->duree <= 0 || t->reel < 0) {
             fprintf(stderr, "%s : ligne %d invalide\n", chemin, numero);
             fclose(f);
             return -1;

@@ -1,29 +1,37 @@
 Budget memoire : 1000 Mio, 5 travaux
 Politique : SJF strict
-[  0.00 s] LANCEMENT P5 (pid 6928, 500 Mio reserves)
-[  0.00 s] LANCEMENT P3 (pid 6929, 300 Mio reserves)
+[  0.00 s] LANCEMENT P5 (pid 7081, 500 Mio reserves)
+[  0.00 s] LANCEMENT P3 (pid 7082, 300 Mio reserves)
 [  0.00 s] BLOCAGE P2 : besoin 350 Mio, libre 200 Mio
            actifs : P3 P5 | en attente : P1 P2 P4 | libre : 200 Mio
-[  5.00 s] FIN P5 (code 0), 500 Mio rendus
-[  5.00 s] LANCEMENT P2 (pid 6930, 350 Mio reserves)
-[  5.00 s] BLOCAGE P1 : besoin 400 Mio, libre 350 Mio
+[  1.00 s] MESURE P3=270 P5=450 | mesure : 720 Mio, reserve : 800 Mio
+[  5.04 s] FIN P5 (code 0), 500 Mio rendus
+[  5.15 s] LANCEMENT P2 (pid 7083, 350 Mio reserves)
+[  5.15 s] BLOCAGE P1 : besoin 400 Mio, libre 350 Mio
            actifs : P2 P3 | en attente : P1 P4 | libre : 350 Mio
-[ 10.00 s] FIN P3 (code 0), 300 Mio rendus
-[ 10.00 s] LANCEMENT P1 (pid 6931, 400 Mio reserves)
-[ 10.00 s] LANCEMENT P4 (pid 6932, 200 Mio reserves)
+[  6.06 s] MESURE P2=315 P3=270 | mesure : 585 Mio, reserve : 650 Mio
+[ 10.02 s] FIN P3 (code 0), 300 Mio rendus
+[ 10.12 s] LANCEMENT P1 (pid 7084, 400 Mio reserves)
+[ 10.12 s] LANCEMENT P4 (pid 7085, 200 Mio reserves)
            actifs : P1 P2 P4 | en attente : aucun | libre : 50 Mio
-[ 20.00 s] FIN P2 (code 0), 350 Mio rendus
+[ 11.03 s] MESURE P1=360 P2=315 P4=180 | mesure : 855 Mio, reserve : 950 Mio
+[ 16.08 s] MESURE P1=360 P2=315 P4=180 | mesure : 855 Mio, reserve : 950 Mio
+[ 20.20 s] FIN P2 (code 0), 350 Mio rendus
            actifs : P1 P4 | en attente : aucun | libre : 400 Mio
-[ 30.00 s] FIN P1 (code 0), 400 Mio rendus
+[ 21.01 s] MESURE P1=360 P4=180 | mesure : 540 Mio, reserve : 600 Mio
+[ 26.03 s] MESURE P1=360 P4=180 | mesure : 540 Mio, reserve : 600 Mio
+[ 30.24 s] FIN P1 (code 0), 400 Mio rendus
            actifs : P4 | en attente : aucun | libre : 800 Mio
-[ 40.01 s] FIN P4 (code 0), 200 Mio rendus
+[ 31.05 s] MESURE P4=180 | mesure : 180 Mio, reserve : 200 Mio
+[ 36.08 s] MESURE P4=180 | mesure : 180 Mio, reserve : 200 Mio
+[ 40.15 s] FIN P4 (code 0), 200 Mio rendus
            actifs : aucun | en attente : aucun | libre : 1000 Mio
 
 Bilan SJF strict
-P1 : debut 10.0 s, fin 30.0 s, attente 10.0 s
-P2 : debut 5.0 s, fin 20.0 s, attente 5.0 s
-P3 : debut 0.0 s, fin 10.0 s, attente 0.0 s
-P4 : debut 10.0 s, fin 40.0 s, attente 10.0 s
-P5 : debut 0.0 s, fin 5.0 s, attente 0.0 s
-Attente moyenne : 5.0 s
-Duree totale : 40.0 s
+P1 : debut 10.1 s, fin 30.2 s, attente 10.1 s, reserve 400 Mio, pic mesure 360 Mio
+P2 : debut 5.1 s, fin 20.2 s, attente 5.1 s, reserve 350 Mio, pic mesure 315 Mio
+P3 : debut 0.0 s, fin 10.0 s, attente 0.0 s, reserve 300 Mio, pic mesure 270 Mio
+P4 : debut 10.1 s, fin 40.2 s, attente 10.1 s, reserve 200 Mio, pic mesure 180 Mio
+P5 : debut 0.0 s, fin 5.0 s, attente 0.0 s, reserve 500 Mio, pic mesure 450 Mio
+Attente moyenne : 5.1 s
+Duree totale : 40.2 s
