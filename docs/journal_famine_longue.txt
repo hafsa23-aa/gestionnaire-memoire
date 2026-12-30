@@ -1,0 +1,103 @@
+Budget memoire : 1000 Mio, 15 travaux
+Politique : SJF avec depassement
+[  0.00 s] LANCEMENT A (pid 1301, 400 Mio reserves)
+[  0.00 s] LANCEMENT B (pid 1302, 400 Mio reserves)
+[  0.00 s] BLOCAGE G : besoin 700 Mio, libre 200 Mio
+           actifs : A B | en attente : G S1 S2 S3 S4 S5 S6 S7 S8 S9 S10 S11 S12 | libre : 200 Mio
+[  1.00 s] MESURE A=360 B=360 | mesure : 720 Mio, reserve : 800 Mio
+[  3.11 s] FIN A (code 0), 400 Mio rendus
+[  3.21 s] DEPASSEMENT : S1 passe devant G
+[  3.21 s] LANCEMENT S1 (pid 1303, 400 Mio reserves)
+[  3.21 s] BLOCAGE G : besoin 700 Mio, libre 200 Mio
+           actifs : B S1 | en attente : G S2 S3 S4 S5 S6 S7 S8 S9 S10 S11 S12 | libre : 200 Mio
+[  4.13 s] FIN B (code 0), 400 Mio rendus
+[  4.23 s] DEPASSEMENT : S2 passe devant G
+[  4.23 s] LANCEMENT S2 (pid 1304, 400 Mio reserves)
+[  4.23 s] BLOCAGE G : besoin 700 Mio, libre 200 Mio
+           actifs : S1 S2 | en attente : G S3 S4 S5 S6 S7 S8 S9 S10 S11 S12 | libre : 200 Mio
+[  6.05 s] MESURE S1=360 S2=360 | mesure : 720 Mio, reserve : 800 Mio
+[  9.28 s] FIN S1 (code 0), 400 Mio rendus
+[  9.38 s] DEPASSEMENT : S3 passe devant G
+[  9.38 s] LANCEMENT S3 (pid 1305, 400 Mio reserves)
+[  9.38 s] BLOCAGE G : besoin 700 Mio, libre 200 Mio
+           actifs : S2 S3 | en attente : G S4 S5 S6 S7 S8 S9 S10 S11 S12 | libre : 200 Mio
+[ 10.28 s] FIN S2 (code 0), 400 Mio rendus
+[ 10.38 s] DEPASSEMENT : S4 passe devant G
+[ 10.38 s] LANCEMENT S4 (pid 1306, 400 Mio reserves)
+[ 10.38 s] BLOCAGE G : besoin 700 Mio, libre 200 Mio
+           actifs : S3 S4 | en attente : G S5 S6 S7 S8 S9 S10 S11 S12 | libre : 200 Mio
+[ 11.09 s] MESURE S3=360 S4=360 | mesure : 720 Mio, reserve : 800 Mio
+[ 15.41 s] FIN S3 (code 0), 400 Mio rendus
+[ 15.51 s] DEPASSEMENT : S5 passe devant G
+[ 15.51 s] LANCEMENT S5 (pid 1307, 400 Mio reserves)
+[ 15.51 s] BLOCAGE G : besoin 700 Mio, libre 200 Mio
+           actifs : S4 S5 | en attente : G S6 S7 S8 S9 S10 S11 S12 | libre : 200 Mio
+[ 16.01 s] MESURE S4=360 S5=360 | mesure : 720 Mio, reserve : 800 Mio
+[ 16.52 s] FIN S4 (code 0), 400 Mio rendus
+[ 16.62 s] DEPASSEMENT : S6 passe devant G
+[ 16.62 s] LANCEMENT S6 (pid 1308, 400 Mio reserves)
+[ 16.62 s] BLOCAGE G : besoin 700 Mio, libre 200 Mio
+           actifs : S5 S6 | en attente : G S7 S8 S9 S10 S11 S12 | libre : 200 Mio
+[ 21.04 s] MESURE S5=360 S6=360 | mesure : 720 Mio, reserve : 800 Mio
+[ 21.54 s] FIN S5 (code 0), 400 Mio rendus
+[ 21.64 s] DEPASSEMENT : S7 passe devant G
+[ 21.64 s] LANCEMENT S7 (pid 1309, 400 Mio reserves)
+[ 21.64 s] BLOCAGE G : besoin 700 Mio, libre 200 Mio
+           actifs : S6 S7 | en attente : G S8 S9 S10 S11 S12 | libre : 200 Mio
+[ 22.75 s] FIN S6 (code 0), 400 Mio rendus
+[ 22.85 s] DEPASSEMENT : S8 passe devant G
+[ 22.85 s] LANCEMENT S8 (pid 1310, 400 Mio reserves)
+[ 22.85 s] BLOCAGE G : besoin 700 Mio, libre 200 Mio
+           actifs : S7 S8 | en attente : G S9 S10 S11 S12 | libre : 200 Mio
+[ 26.06 s] MESURE S7=360 S8=360 | mesure : 720 Mio, reserve : 800 Mio
+[ 27.77 s] FIN S7 (code 0), 400 Mio rendus
+[ 27.87 s] DEPASSEMENT : S9 passe devant G
+[ 27.87 s] LANCEMENT S9 (pid 1311, 400 Mio reserves)
+[ 27.87 s] BLOCAGE G : besoin 700 Mio, libre 200 Mio
+           actifs : S8 S9 | en attente : G S10 S11 S12 | libre : 200 Mio
+[ 28.98 s] FIN S8 (code 0), 400 Mio rendus
+[ 29.08 s] DEPASSEMENT : S10 passe devant G
+[ 29.08 s] LANCEMENT S10 (pid 1312, 400 Mio reserves)
+[ 29.08 s] BLOCAGE G : besoin 700 Mio, libre 200 Mio
+           actifs : S9 S10 | en attente : G S11 S12 | libre : 200 Mio
+[ 31.09 s] MESURE S9=360 S10=360 | mesure : 720 Mio, reserve : 800 Mio
+[ 34.00 s] FIN S9 (code 0), 400 Mio rendus
+[ 34.10 s] DEPASSEMENT : S11 passe devant G
+[ 34.10 s] LANCEMENT S11 (pid 1313, 400 Mio reserves)
+[ 34.10 s] BLOCAGE G : besoin 700 Mio, libre 200 Mio
+           actifs : S10 S11 | en attente : G S12 | libre : 200 Mio
+[ 35.21 s] FIN S10 (code 0), 400 Mio rendus
+[ 35.31 s] DEPASSEMENT : S12 passe devant G
+[ 35.31 s] LANCEMENT S12 (pid 1314, 400 Mio reserves)
+[ 35.31 s] BLOCAGE G : besoin 700 Mio, libre 200 Mio
+           actifs : S11 S12 | en attente : G | libre : 200 Mio
+[ 36.02 s] MESURE S11=360 S12=360 | mesure : 720 Mio, reserve : 800 Mio
+[ 40.18 s] FIN S11 (code 0), 400 Mio rendus
+[ 40.29 s] BLOCAGE G : besoin 700 Mio, libre 600 Mio
+           actifs : S12 | en attente : G | libre : 600 Mio
+[ 41.10 s] MESURE S12=360 | mesure : 360 Mio, reserve : 400 Mio
+[ 41.40 s] FIN S12 (code 0), 400 Mio rendus
+[ 41.50 s] LANCEMENT G (pid 1315, 700 Mio reserves)
+           actifs : G | en attente : aucun | libre : 300 Mio
+[ 46.04 s] MESURE G=630 | mesure : 630 Mio, reserve : 700 Mio
+[ 46.65 s] FIN G (code 0), 700 Mio rendus
+           actifs : aucun | en attente : aucun | libre : 1000 Mio
+
+Bilan SJF avec depassement
+A : debut 0.0 s, fin 3.1 s, attente 0.0 s, reserve 400 Mio, pic mesure 360 Mio
+B : debut 0.0 s, fin 4.1 s, attente 0.0 s, reserve 400 Mio, pic mesure 360 Mio
+G : debut 41.5 s, fin 46.6 s, attente 41.5 s, reserve 700 Mio, pic mesure 630 Mio
+S1 : debut 3.2 s, fin 9.3 s, attente 3.2 s, reserve 400 Mio, pic mesure 360 Mio
+S2 : debut 4.2 s, fin 10.3 s, attente 4.2 s, reserve 400 Mio, pic mesure 360 Mio
+S3 : debut 9.4 s, fin 15.4 s, attente 9.4 s, reserve 400 Mio, pic mesure 360 Mio
+S4 : debut 10.4 s, fin 16.5 s, attente 10.4 s, reserve 400 Mio, pic mesure 360 Mio
+S5 : debut 15.5 s, fin 21.5 s, attente 15.5 s, reserve 400 Mio, pic mesure 360 Mio
+S6 : debut 16.6 s, fin 22.7 s, attente 16.6 s, reserve 400 Mio, pic mesure 360 Mio
+S7 : debut 21.6 s, fin 27.8 s, attente 21.6 s, reserve 400 Mio, pic mesure 360 Mio
+S8 : debut 22.8 s, fin 29.0 s, attente 22.8 s, reserve 400 Mio, pic mesure 360 Mio
+S9 : debut 27.9 s, fin 34.0 s, attente 27.9 s, reserve 400 Mio, pic mesure 360 Mio
+S10 : debut 29.1 s, fin 35.2 s, attente 29.1 s, reserve 400 Mio, pic mesure 360 Mio
+S11 : debut 34.1 s, fin 40.2 s, attente 34.1 s, reserve 400 Mio, pic mesure 360 Mio
+S12 : debut 35.3 s, fin 41.4 s, attente 35.3 s, reserve 400 Mio, pic mesure 360 Mio
+Attente moyenne : 18.1 s
+Duree totale : 46.6 s

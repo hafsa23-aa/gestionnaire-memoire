@@ -80,8 +80,20 @@ Durée d'environ 3 minutes. Résultats attendus sur data/travaux.txt :
 ## Limites
 
 - Tous les travaux sont disponibles au départ.
-- Le budget est fixé dans le code (1000 Mio) et limité à 100 travaux.
+- Le nombre de travaux est limité à 100.
 - Les travaux sont simulés : ils occupent de la mémoire puis attendent.
 - La mémoire est surveillée toutes les 100 ms, sans limite imposée par le noyau.
 - SJF avec dépassement peut provoquer la famine d'un gros travail si de
   nouveaux petits travaux arrivaient continuellement.
+
+## Expériences
+
+Le budget peut être passé en 3e argument (1000 Mio par défaut) :
+
+~~~
+./gestionnaire data/travaux.txt fcfs 700
+./gestionnaire data/famine.txt sjf-dep
+~~~
+
+Les fichiers famine.txt et famine_longue.txt montrent qu'avec le dépassement,
+l'attente d'un gros travail grandit avec le nombre de petits travaux.

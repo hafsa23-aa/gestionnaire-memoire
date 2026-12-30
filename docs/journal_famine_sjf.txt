@@ -1,0 +1,56 @@
+Budget memoire : 1000 Mio, 9 travaux
+Politique : SJF strict
+[  0.00 s] LANCEMENT A (pid 1290, 400 Mio reserves)
+[  0.00 s] LANCEMENT B (pid 1291, 400 Mio reserves)
+[  0.00 s] BLOCAGE G : besoin 700 Mio, libre 200 Mio
+           actifs : A B | en attente : G S1 S2 S3 S4 S5 S6 | libre : 200 Mio
+[  1.01 s] MESURE A=360 B=360 | mesure : 720 Mio, reserve : 800 Mio
+[  3.12 s] FIN A (code 0), 400 Mio rendus
+[  3.22 s] BLOCAGE G : besoin 700 Mio, libre 600 Mio
+           actifs : B | en attente : G S1 S2 S3 S4 S5 S6 | libre : 600 Mio
+[  4.12 s] FIN B (code 0), 400 Mio rendus
+[  4.22 s] LANCEMENT G (pid 1292, 700 Mio reserves)
+[  4.22 s] BLOCAGE S1 : besoin 400 Mio, libre 300 Mio
+           actifs : G | en attente : S1 S2 S3 S4 S5 S6 | libre : 300 Mio
+[  6.03 s] MESURE G=630 | mesure : 630 Mio, reserve : 700 Mio
+[  9.34 s] FIN G (code 0), 700 Mio rendus
+[  9.44 s] LANCEMENT S1 (pid 1293, 400 Mio reserves)
+[  9.44 s] LANCEMENT S2 (pid 1294, 400 Mio reserves)
+[  9.44 s] BLOCAGE S3 : besoin 400 Mio, libre 200 Mio
+           actifs : S1 S2 | en attente : S3 S4 S5 S6 | libre : 200 Mio
+[ 11.05 s] MESURE S1=360 S2=360 | mesure : 720 Mio, reserve : 800 Mio
+[ 15.49 s] FIN S2 (code 0), 400 Mio rendus
+[ 15.59 s] LANCEMENT S3 (pid 1295, 400 Mio reserves)
+[ 15.59 s] BLOCAGE S4 : besoin 400 Mio, libre 200 Mio
+           actifs : S1 S3 | en attente : S4 S5 S6 | libre : 200 Mio
+[ 15.59 s] FIN S1 (code 0), 400 Mio rendus
+[ 15.70 s] LANCEMENT S4 (pid 1296, 400 Mio reserves)
+[ 15.70 s] BLOCAGE S5 : besoin 400 Mio, libre 200 Mio
+           actifs : S3 S4 | en attente : S5 S6 | libre : 200 Mio
+[ 16.10 s] MESURE S3=360 S4=360 | mesure : 720 Mio, reserve : 800 Mio
+[ 21.07 s] MESURE S3=360 S4=360 | mesure : 720 Mio, reserve : 800 Mio
+[ 21.68 s] FIN S3 (code 0), 400 Mio rendus
+[ 21.78 s] LANCEMENT S5 (pid 1297, 400 Mio reserves)
+[ 21.78 s] BLOCAGE S6 : besoin 400 Mio, libre 200 Mio
+           actifs : S4 S5 | en attente : S6 | libre : 200 Mio
+[ 21.78 s] FIN S4 (code 0), 400 Mio rendus
+[ 21.88 s] LANCEMENT S6 (pid 1298, 400 Mio reserves)
+           actifs : S5 S6 | en attente : aucun | libre : 200 Mio
+[ 26.01 s] MESURE S5=360 S6=360 | mesure : 720 Mio, reserve : 800 Mio
+[ 27.83 s] FIN S5 (code 0), 400 Mio rendus
+           actifs : S6 | en attente : aucun | libre : 600 Mio
+[ 27.93 s] FIN S6 (code 0), 400 Mio rendus
+           actifs : aucun | en attente : aucun | libre : 1000 Mio
+
+Bilan SJF strict
+A : debut 0.0 s, fin 3.1 s, attente 0.0 s, reserve 400 Mio, pic mesure 360 Mio
+B : debut 0.0 s, fin 4.1 s, attente 0.0 s, reserve 400 Mio, pic mesure 360 Mio
+G : debut 4.2 s, fin 9.3 s, attente 4.2 s, reserve 700 Mio, pic mesure 630 Mio
+S1 : debut 9.4 s, fin 15.6 s, attente 9.4 s, reserve 400 Mio, pic mesure 360 Mio
+S2 : debut 9.4 s, fin 15.5 s, attente 9.4 s, reserve 400 Mio, pic mesure 360 Mio
+S3 : debut 15.6 s, fin 21.7 s, attente 15.6 s, reserve 400 Mio, pic mesure 360 Mio
+S4 : debut 15.7 s, fin 21.8 s, attente 15.7 s, reserve 400 Mio, pic mesure 360 Mio
+S5 : debut 21.8 s, fin 27.8 s, attente 21.8 s, reserve 400 Mio, pic mesure 360 Mio
+S6 : debut 21.9 s, fin 27.9 s, attente 21.9 s, reserve 400 Mio, pic mesure 360 Mio
+Attente moyenne : 10.9 s
+Duree totale : 27.9 s
