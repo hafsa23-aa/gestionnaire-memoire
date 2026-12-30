@@ -1,6 +1,7 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c11 -Iinclude
+SRC = src/main.c src/lecture.c src/ordonnanceur.c
 
-gestionnaire: src/main.c src/lecture.c include/travail.h ; $(CC) $(CFLAGS) src/main.c src/lecture.c -o gestionnaire
+gestionnaire: $(SRC) include/travail.h ; $(CC) $(CFLAGS) $(SRC) -o gestionnaire
 
 clean: ; rm -f gestionnaire
