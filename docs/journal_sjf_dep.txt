@@ -1,0 +1,30 @@
+Budget memoire : 1000 Mio, 5 travaux
+Politique : SJF avec depassement
+[  0.00 s] LANCEMENT P5 (pid 6938, 500 Mio reserves)
+[  0.00 s] LANCEMENT P3 (pid 6939, 300 Mio reserves)
+[  0.00 s] DEPASSEMENT : P4 passe devant P2
+[  0.00 s] LANCEMENT P4 (pid 6940, 200 Mio reserves)
+[  0.00 s] BLOCAGE P2 : besoin 350 Mio, libre 0 Mio
+           actifs : P3 P4 P5 | en attente : P1 P2 | libre : 0 Mio
+[  5.00 s] FIN P5 (code 0), 500 Mio rendus
+[  5.00 s] LANCEMENT P2 (pid 6941, 350 Mio reserves)
+[  5.00 s] BLOCAGE P1 : besoin 400 Mio, libre 150 Mio
+           actifs : P2 P3 P4 | en attente : P1 | libre : 150 Mio
+[ 10.00 s] FIN P3 (code 0), 300 Mio rendus
+[ 10.00 s] LANCEMENT P1 (pid 6942, 400 Mio reserves)
+           actifs : P1 P2 P4 | en attente : aucun | libre : 50 Mio
+[ 20.01 s] FIN P2 (code 0), 350 Mio rendus
+           actifs : P1 P4 | en attente : aucun | libre : 400 Mio
+[ 30.00 s] FIN P4 (code 0), 200 Mio rendus
+           actifs : P1 | en attente : aucun | libre : 600 Mio
+[ 30.00 s] FIN P1 (code 0), 400 Mio rendus
+           actifs : aucun | en attente : aucun | libre : 1000 Mio
+
+Bilan SJF avec depassement
+P1 : debut 10.0 s, fin 30.0 s, attente 10.0 s
+P2 : debut 5.0 s, fin 20.0 s, attente 5.0 s
+P3 : debut 0.0 s, fin 10.0 s, attente 0.0 s
+P4 : debut 0.0 s, fin 30.0 s, attente 0.0 s
+P5 : debut 0.0 s, fin 5.0 s, attente 0.0 s
+Attente moyenne : 3.0 s
+Duree totale : 30.0 s

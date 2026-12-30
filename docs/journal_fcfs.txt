@@ -1,0 +1,29 @@
+Budget memoire : 1000 Mio, 5 travaux
+Politique : FCFS strict
+[  0.00 s] LANCEMENT P1 (pid 6918, 400 Mio reserves)
+[  0.00 s] LANCEMENT P2 (pid 6919, 350 Mio reserves)
+[  0.00 s] BLOCAGE P3 : besoin 300 Mio, libre 250 Mio
+           actifs : P1 P2 | en attente : P3 P4 P5 | libre : 250 Mio
+[ 15.00 s] FIN P2 (code 0), 350 Mio rendus
+[ 15.00 s] LANCEMENT P3 (pid 6920, 300 Mio reserves)
+[ 15.00 s] LANCEMENT P4 (pid 6921, 200 Mio reserves)
+[ 15.00 s] BLOCAGE P5 : besoin 500 Mio, libre 100 Mio
+           actifs : P1 P3 P4 | en attente : P5 | libre : 100 Mio
+[ 20.00 s] FIN P1 (code 0), 400 Mio rendus
+[ 20.00 s] LANCEMENT P5 (pid 6922, 500 Mio reserves)
+           actifs : P3 P4 P5 | en attente : aucun | libre : 0 Mio
+[ 25.01 s] FIN P3 (code 0), 300 Mio rendus
+           actifs : P4 P5 | en attente : aucun | libre : 300 Mio
+[ 25.01 s] FIN P5 (code 0), 500 Mio rendus
+           actifs : P4 | en attente : aucun | libre : 800 Mio
+[ 45.00 s] FIN P4 (code 0), 200 Mio rendus
+           actifs : aucun | en attente : aucun | libre : 1000 Mio
+
+Bilan FCFS strict
+P1 : debut 0.0 s, fin 20.0 s, attente 0.0 s
+P2 : debut 0.0 s, fin 15.0 s, attente 0.0 s
+P3 : debut 15.0 s, fin 25.0 s, attente 15.0 s
+P4 : debut 15.0 s, fin 45.0 s, attente 15.0 s
+P5 : debut 20.0 s, fin 25.0 s, attente 20.0 s
+Attente moyenne : 10.0 s
+Duree totale : 45.0 s

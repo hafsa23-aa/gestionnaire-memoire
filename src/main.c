@@ -1,13 +1,30 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "travail.h"
 
 #define BUDGET_MIO 1000
 
 int main(int argc, char *argv[])
 {
-    if (argc != 2) {
-        fprintf(stderr, "Usage : %s fichier_travaux\n", argv[0]);
+    /* affichage ligne par ligne, meme quand la sortie passe par un tube */
+    setvbuf(stdout, NULL, _IOLBF, 0);
+
+    if (argc != 3) {
+        fprintf(stderr, "Usage : %s fichier_travaux fcfs|sjf|sjf-dep\n",
+                argv[0]);
+        return EXIT_FAILURE;
+    }
+
+    Politique politique;
+    if (strcmp(argv[2], "fcfs") == 0)
+        politique = FCFS;
+    else if (strcmp(argv[2], "sjf") == 0)
+        politique = SJF;
+    else if (strcmp(argv[2], "sjf-dep") == 0)
+        politique = SJF_DEPASSEMENT;
+    else {
+        fprintf(stderr, "Politique inconnue : %s\n", argv[2]);
         return EXIT_FAILURE;
     }
 
@@ -26,7 +43,7 @@ int main(int argc, char *argv[])
 
     printf("Budget memoire : %d Mio, %d travaux\n", BUDGET_MIO, n);
 
-    if (executer_fcfs(travaux, n, BUDGET_MIO) < 0)
+    if (executer(travaux, n, BUDGET_MIO, politique) < 0)
         return EXIT_FAILURE;
 
     return EXIT_SUCCESS;

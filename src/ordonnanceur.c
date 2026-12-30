@@ -7,6 +7,9 @@
 #include <unistd.h>
 #include "travail.h"
 
+static const char *NOMS[] = { "FCFS strict", "SJF strict",
+                              "SJF avec depassement" };
+
 static struct timespec depart;
 
 /* temps ecoule depuis le lancement, en secondes */
@@ -39,6 +42,23 @@ static void afficher_etat(const Travail t[], int n, int libre)
     printf(" | libre : %d Mio\n", libre);
 }
 
+/* Premier travail en attente selon la politique, parmi ceux qui demandent
+ * au plus "limite" Mio. Retourne son indice, ou -1 s'il n'y en a pas. */
+static int premier(const Travail t[], int n, Politique p, int limite)
+{
+    int choix = -1;
+    for (int i = 0; i < n; i++) {
+        if (t[i].etat != EN_ATTENTE || t[i].memoire > limite)
+            continue;
+        if (p == FCFS)
+            return i;
+        /* a duree egale, l'ordre d'arrivee est conserve */
+        if (choix < 0 || t[i].duree < t[choix].duree)
+            choix = i;
+    }
+    return choix;
+}
+
 /* cree le processus fils qui represente le travail */
 static int lancer(Travail *t)
 {
@@ -60,32 +80,48 @@ static int lancer(Travail *t)
     return 0;
 }
 
-int executer_fcfs(Travail t[], int n, int budget)
+int executer(Travail t[], int n, int budget, Politique politique)
 {
     int libre = budget;
-    int prochain = 0; /* tete de la file d'attente */
     int termines = 0;
 
     for (int i = 0; i < n; i++)
         t[i].etat = EN_ATTENTE;
 
+    printf("Politique : %s\n", NOMS[politique]);
     clock_gettime(CLOCK_MONOTONIC, &depart);
 
     while (termines < n) {
-        /* admission : on lance la tete de file tant qu'elle tient en memoire */
-        while (prochain < n && t[prochain].memoire <= libre) {
-            if (lancer(&t[prochain]) < 0)
+        /* admission */
+        for (;;) {
+            /* tete de file, sans regarder la memoire */
+            int tete = premier(t, n, politique, budget);
+            if (tete < 0)
+                break;
+
+            int choix = tete;
+            if (t[tete].memoire > libre) {
+                if (politique != SJF_DEPASSEMENT)
+                    break;
+                choix = premier(t, n, politique, libre);
+                if (choix < 0)
+                    break;
+                printf("[%6.2f s] DEPASSEMENT : %s passe devant %s\n",
+                       maintenant(), t[choix].nom, t[tete].nom);
+            }
+
+            if (lancer(&t[choix]) < 0)
                 return -1;
-            libre -= t[prochain].memoire;
+            libre -= t[choix].memoire;
             printf("[%6.2f s] LANCEMENT %s (pid %d, %d Mio reserves)\n",
-                   t[prochain].debut, t[prochain].nom,
-                   (int)t[prochain].pid, t[prochain].memoire);
-            prochain++;
+                   t[choix].debut, t[choix].nom,
+                   (int)t[choix].pid, t[choix].memoire);
         }
 
-        if (prochain < n)
+        int tete = premier(t, n, politique, budget);
+        if (tete >= 0)
             printf("[%6.2f s] BLOCAGE %s : besoin %d Mio, libre %d Mio\n",
-                   maintenant(), t[prochain].nom, t[prochain].memoire, libre);
+                   maintenant(), t[tete].nom, t[tete].memoire, libre);
 
         afficher_etat(t, n, libre);
 
@@ -115,7 +151,7 @@ int executer_fcfs(Travail t[], int n, int budget)
 
     /* bilan : tous les travaux arrivent a t = 0, donc attente = debut */
     double somme = 0, total = 0;
-    printf("\nBilan FCFS strict\n");
+    printf("\nBilan %s\n", NOMS[politique]);
     for (int i = 0; i < n; i++) {
         printf("%s : debut %.1f s, fin %.1f s, attente %.1f s\n",
                t[i].nom, t[i].debut, t[i].fin, t[i].debut);
